@@ -1,0 +1,229 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "CH96a: Sub-0.3387 Upper Bound on the Caccetta-Haggkvist Directed Triangle Constant 96a"
+  description: >-
+    Machine-checked Lean 4.36.0 upper bound C_96 <= 16933/50000 = 0.33866 < 0.3387
+    for the Caccetta-Haggkvist directed triangle constant (constant 96a in Terence
+    Tao's optimizationproblems database), improving the prior unstarred bound 0.3390
+    ([dJdV2018]; note constants/96a.md also lists stronger unrefereed starred
+    Python-checked bounds down to 0.338396* using [CKLS2015]), together with the
+    non-vacuity lower bound 1/3 <= C_96. Combines an elementary from-scratch Lean
+    4.36.0 proof of the Chudnovsky-Seymour-Sullivan theorem (beta(D) <= gamma(D) for every
+    finite C_3-free simple oriented graph D),
+    extremal induced-subgraph regular reduction with out-neighborhood trimming, and
+    exact uniform with-replacement finite pullback sampling (requiring no graph limits
+    or flag-algebra homomorphisms) with a newly synthesized compact factored
+    exact-integer order-6 flag-algebra certificate (43 PSD blocks Q = V V^T with
+    16,458 nonzero entries in V verified via Kronecker polynomial identities, CSS
+    sink AM-GM cones, 317 F_5 tables, and exhaustive kernel-checked F_6 coverage
+    and strict negativity over all 6,583 triangle-free 6-vertex oriented graphs).
+    Adapts the CSS order-6 flag-algebra inequality family and F_6 basis indexing
+    (CH96a/BasisF6.lean) from Chucheng Xiang ([Xia2026b], MIT + CC-BY-4.0), with
+    zero sorry in Solution, zero native_decide/ofReduceBool/Float, and standard
+    axioms [propext, Classical.choice, Quot.sound] only.
+  authors:
+    - "Anders Houlberg"
+  responsible_maintainers:
+    - "Anders Houlberg"
+  license: "MIT"
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C20"
+    - "05C35"
+
+sources:
+  - title: "Optimization problems: constant 96a (Caccetta-Haggkvist directed triangle constant)"
+    authors:
+      - "Terence Tao"
+    id: "https://github.com/teorth/optimizationproblems/blob/main/constants/96a.md"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/96a.md"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Problem statement and definition of constant 96a (prior unstarred bound 0.3390 [dJdV2018]; stronger unrefereed starred Python-checked bounds down to 0.338396* [Tir2026-96a-v2])."
+  - title: "Cycles in dense digraphs"
+    authors:
+      - "Maria Chudnovsky"
+      - "Paul Seymour"
+      - "Blair D. Sullivan"
+    id: "https://doi.org/10.1007/s00493-008-2331-z"
+    type: "paper"
+    location: "https://doi.org/10.1007/s00493-008-2331-z"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Combinatorica 28 (2008), 1-18; arXiv:math/0702147. Establishes beta(D) <= gamma(D) for every finite C_3-free simple oriented graph D, formalized directly in CH96a/CSS2008.lean."
+  - title: "Applications des limites de structures combinatoires en geometrie et en theorie des graphes"
+    authors:
+      - "Remi de Joannis de Verclos"
+    id: "dJdV2018-thesis"
+    type: "other"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Ph.D. thesis, Universite Grenoble Alpes, 2018. Prior unstarred upper bound C_96 <= 0.3390 listed in Tao constants/96a.md."
+  - title: "caccetta-haggkvist-f6 [Xia2026b]: Improved Out-Degree Density Thresholds for the Caccetta-Haggkvist Conjecture via Exact-Rational Order-6 Flag Algebra Certificates"
+    authors:
+      - "Chucheng Xiang"
+    id: "https://github.com/xccElephant/caccetta-haggkvist-f6/tree/9e7d378a9abc53816c71663adf40506f0a810d36"
+    type: "other"
+    location: "https://github.com/xccElephant/caccetta-haggkvist-f6/tree/9e7d378a9abc53816c71663adf40506f0a810d36"
+    relationship: "adapts"
+    license: "MIT AND CC-BY-4.0"
+    author_endorsement: "not-contacted"
+    note: >-
+      Upstream verification scripts are MIT-licensed (Copyright (c) 2026 Chucheng Xiang)
+      and paper, F_6 basis graph data, and exact-rational certificates are CC-BY-4.0
+      (https://creativecommons.org/licenses/by/4.0/). This work adapts the CSS-based
+      order-6 flag-algebra inequality family and F_6 basis indexing order
+      (CH96a/BasisF6.lean), while newly synthesizing a compact factored exact-integer
+      Gram re-factorization (37 blocks rank <= 10 and 6 blocks with 17-52 columns,
+      16,458 nonzeros in V across 43 blocks, tightening 0.3387 to exact 16933/50000 =
+      0.33866), an exact finite with-replacement pullback proof with zero graph limits,
+      and the entire from-scratch Lean 4.36.0 module-mode formalization.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Google Gemini (Antigravity CLI, Neon; exact internal build ID not exposed by runtime)"
+        - "claude-opus-5-6"
+      framework: "Antigravity CLI + Claude Code CLI"
+      tool_setup: >-
+        Human-supervised mathematical optimization and formalization: Google Gemini (Antigravity CLI, Neon)
+        synthesized the compact factored exact-integer SDP certificate (tightening 0.3387
+        to 16933/50000 = 0.33866 with 16,458 nonzeros in V across 43 PSD blocks) and
+        authored the from-scratch Lean 4.36.0 module-mode formalization of [CSS2008],
+        extremal induced-subgraph regular reduction, exact finite with-replacement
+        pullback sampling, and pure-Nat R8Tree/Kronecker kernel evaluation layer.
+        claude-opus-5-6 was consulted during Phase 1 on Challenge.lean formulation and
+        subsequently performed fresh-session zero-prior-context hostile referee audits.
+  notes: >-
+    Directed, supervised, and maintained by Anders Houlberg (ORCID 0009-0001-5943-3957,
+    anders@ainders.dk, Ainders Math Lab, Copenhagen), who oversaw problem selection,
+    workflow supervision, theorem statements, provenance documentation, and release
+    decisions (this author oversight is not an independent mathematical peer review).
+    All proof terms are machine-checked by Lean 4.36.0 with zero sorry in Solution,
+    zero native_decide/ofReduceBool/unsafe/extern/partial/Float, and strictly the three
+    standard axioms [propext, Classical.choice, Quot.sound].
+
+status:
+  scope: >-
+    Proves CH96a.exists_directed_triangle (every nonempty finite simple oriented graph
+    on Fin n with minimum out-degree >= (16933/50000) * n contains a directed triangle),
+    CH96a.C96_le (C96 <= 16933/50000), CH96a.C96_lt_3387 (C96 < 3387/10000), and
+    CH96a.one_third_le_C96 (1/3 <= C96) in Lean 4.36.0 with Mathlib v4.36.0. The only
+    sorry stubs are the four challenge declarations in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "CH96a.exists_directed_triangle"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "CH96a.C96_le"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "CH96a.C96_lt_3387"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "CH96a.one_third_le_C96"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Anthropic Claude (claude-opus-5-6; fresh-session hostile referee audit)"
+  notes: >-
+    Release v1.0.0 (no independent external human peer review of the mathematics was
+    completed prior to submission). Anders Houlberg directed and supervised the project as author/maintainer (not
+    counted as an independent peer reviewer). Note that claude-opus-5-6 was consulted in
+    Phase 1 on Challenge.lean design before conducting fresh-session zero-prior-context
+    hostile referee audits. Round 1 audited all 120 Lean files (0 soundness, fidelity, or
+    trust-boundary defects) and flagged 2 blockers and 8 majors in documentation, metadata,
+    and external verification scripts, all resolved in this revision. Pre-submission
+    mechanical verification on this frozen revision uses an external verification harness
+    (outside this Lean repository) running lake --wfail build, strict axiom check,
+    leanchecker --fresh, leanexport, nanoda_bin, con-ron --verified --jobs=2, local
+    unsandboxed macOS lake comparator diagnostic (run without enable_nanoda while
+    nanoda_bin independently verified the exported solution.ndjson; the submitted
+    comparator.json keeps enable_nanoda: true), external Fidelity.lean equivalence and
+    non-vacuity check, and 6 adversarial negative controls. Round 2 hostile referee audit
+    by claude-opus-5-6 on the frozen RC1 commit returned 0 BLOCKER, 0 MAJOR; non-Lean
+    documentation and metadata polishes were applied in v1.0.0 with all 120 Lean files
+    kept 100% byte-identical to audited RC1. Palomar's own
+    Linux x86_64 bwrap mechanical verification and editorial review are separate from
+    pre-submission review.
+
+fidelity:
+  divergences: >-
+    Terence Tao's optimizationproblems constant 96a (constants/96a.md) is the infimum
+    c such that every simple directed graph on n >= 1 vertices with minimum out-degree
+    at least c * n contains a directed 3-cycle, equivalently the supremum C96 of
+    minOutDegree(D) / |V(D)| over all nonempty finite simple oriented graphs D with no
+    directed 3-cycle. Challenge.lean formalizes simple oriented graphs on Fin n via an
+    asymmetric relation E : Fin n -> Fin n -> Prop (forall u v, E u v -> not E v u),
+    which automatically excludes self-loops (u = v) and 2-cycles and forces any directed
+    3-cycle u -> v -> w -> u to have pairwise distinct vertices. Out-degrees are measured
+    via Set.ncard {w : Fin n | E v w}, and minOutDegree is the Nat infimum over Fin n.
+    An external pre-submission Fidelity.lean script (outside this Lean repository) proves
+    bidirectional equivalence between this Fin n / Set.ncard statement and arbitrary
+    nonempty Fintype vertex sets with Finset.card out-degrees and explicit pairwise
+    distinctness on the directed triangle, plus non-vacuity via 1/3 <= C96 <= 16933/50000
+    and an explicit n = 5 instantiation on the 2-out-regular tournament C_5(1, 2).
+
+alignment:
+  namespace: "CH96a"
+  statements:
+    - source: "Tao optimizationproblems constant 96a, finite threshold for C_96 <= 16933/50000"
+      lean: "CH96a.exists_directed_triangle"
+      module: "Solution"
+      status: "proved"
+    - source: "Tao optimizationproblems constant 96a, exact rational supremum bound C_96 <= 16933/50000"
+      lean: "CH96a.C96_le"
+      module: "Solution"
+      status: "proved"
+    - source: "Tao optimizationproblems constant 96a, strict improvement C_96 < 0.3387 (< 0.3390)"
+      lean: "CH96a.C96_lt_3387"
+      module: "Solution"
+      status: "proved"
+    - source: "Tao optimizationproblems constant 96a, non-vacuity lower bound 1/3 <= C_96"
+      lean: "CH96a.one_third_le_C96"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  Human author and responsible submitter: Anders Houlberg (ORCID 0009-0001-5943-3957,
+  anders@ainders.dk, Ainders Math Lab, Copenhagen). Gratefully acknowledges Chucheng
+  Xiang ([Xia2026b], caccetta-haggkvist-f6, commit 9e7d378a9abc53816c71663adf40506f0a810d36,
+  MIT verification scripts and CC-BY-4.0 certificate/basis data), as well as Chudnovsky,
+  Seymour, and Sullivan ([CSS2008]), Hladky, Kral, and Norin ([HKN2017]), de Joannis de
+  Verclos ([dJdV2018]), Terence Tao's optimizationproblems project, and the Lean 4 /
+  Mathlib4 community.

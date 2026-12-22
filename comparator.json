@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CH96a.exists_directed_triangle",
+    "CH96a.C96_le",
+    "CH96a.C96_lt_3387",
+    "CH96a.one_third_le_C96"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,28 @@
+name = "caccetta_haggkvist_96a_palomar"
+version = "0.1.0"
+description = "Machine-checked Lean 4.36.0 upper bound C_96 <= 16933/50000 = 0.33866 < 0.3387 for the Caccetta-Haggkvist directed triangle constant"
+license = "MIT"
+keywords = ["math", "combinatorics", "graph-theory", "caccetta-haggkvist", "flag-algebras"]
+defaultTargets = ["CH96a", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "CH96a"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

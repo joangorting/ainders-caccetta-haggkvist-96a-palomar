@@ -32,14 +32,18 @@ starred Python-checked bounds down to `0.338396*` using `[CKLS2015]`).
      Lean `v4.36.0`.
    - Selects an induced subgraph maximizing `δ⁺(S)/|S|` and trims
      out-neighborhoods to obtain a finite `d`-out-regular `C₃`-free oriented
-     graph on `m ≥ 1` vertices satisfying `50000 * d ≥ 16933 * m`.
+     graph on `m ≥ 1` vertices satisfying `50000 * d ≥ 16933 * m`; maximality
+     also controls the minimum internal out-degree of every nonempty vertex
+     subset after trimming (`∃ x ∈ Y, m · deg⁺_Y(x) ≤ d · |Y|`), supplying the
+     sign of the extremal-induction family of certificate terms.
 2. **Exact Finite With-Replacement Pullback (`CH96a/FinitePullback.lean`, `CH96a/MainCore.lean`):**
    - Evaluates the symmetrized order-6 certificate polynomial directly by
      averaging over all `m^6` ordered 6-tuples of vertices (no graph limits or
      Razborov flag homomorphisms required).
    - Shows that the exact sum over all `m^6` tuples is `≥ 0`
-     (`CH96a/CertBridgeNonneg*.lean`) by combining 43 PSD Gram blocks (`Q = V Vᵀ`)
-     and CSS sink AM-GM cones, while matching the exact per-6-graph evaluator
+     (`CH96a/CertBridgeNonneg*.lean`) by combining 43 PSD Gram blocks (`Q = V Vᵀ`),
+     CSS sink AM-GM cones, and extremal-induction inequalities powered by the
+     induced-subgraph maximality property, while matching the exact per-6-graph evaluator
      (`CH96a/CertBridgeEval1..3.lean`).
 3. **Kernel-Checked Exhaustive `F₆` Coverage & Certificate (`CH96a/Coverage/*`, `CH96a/PSD/*`, `CH96a/CertData/*`):**
    - Pure-`Nat` GMP kernel evaluation (`R8Tree`, `Kronecker`, `GraphCore`): zero

@@ -12,13 +12,17 @@ project:
     non-vacuity lower bound 1/3 <= C_96. Combines an elementary from-scratch Lean
     4.36.0 proof of the Chudnovsky-Seymour-Sullivan theorem (beta(D) <= gamma(D) for every
     finite C_3-free simple oriented graph D),
-    extremal induced-subgraph regular reduction with out-neighborhood trimming, and
-    exact uniform with-replacement finite pullback sampling (requiring no graph limits
+    extremal induced-subgraph regular reduction with out-neighborhood trimming
+    (where maximality of delta^+(S)/|S| over induced subgraphs also controls the
+    minimum internal out-degree of every nonempty vertex subset after trimming,
+    supplying the sign of the extremal-induction certificate terms), and exact
+    uniform with-replacement finite pullback sampling (requiring no graph limits
     or flag-algebra homomorphisms) with a newly synthesized compact factored
     exact-integer order-6 flag-algebra certificate (43 PSD blocks Q = V V^T with
     16,458 nonzero entries in V verified via Kronecker polynomial identities, CSS
-    sink AM-GM cones, 317 F_5 tables, and exhaustive kernel-checked F_6 coverage
-    and strict negativity over all 6,583 triangle-free 6-vertex oriented graphs).
+    sink AM-GM cones, extremal-induction terms over 317 F_5 tables and F_6, and
+    exhaustive kernel-checked F_6 coverage and strict negativity over all 6,583
+    triangle-free 6-vertex oriented graphs).
     Adapts the CSS order-6 flag-algebra inequality family and F_6 basis indexing
     (CH96a/BasisF6.lean) from Chucheng Xiang ([Xia2026b], MIT + CC-BY-4.0), with
     zero sorry in Solution, zero native_decide/ofReduceBool/Float, and standard
@@ -54,7 +58,7 @@ sources:
     id: "https://doi.org/10.1007/s00493-008-2331-z"
     type: "paper"
     location: "https://doi.org/10.1007/s00493-008-2331-z"
-    relationship: "background"
+    relationship: "formalizes"
     author_endorsement: "not-contacted"
     note: "Combinatorica 28 (2008), 1-18; arXiv:math/0702147. Establishes beta(D) <= gamma(D) for every finite C_3-free simple oriented graph D, formalized directly in CH96a/CSS2008.lean."
   - title: "Applications des limites de structures combinatoires en geometrie et en theorie des graphes"
@@ -162,7 +166,7 @@ review:
   reviewers:
     - "Anthropic Claude (claude-opus-5-6; fresh-session hostile referee audit)"
   notes: >-
-    Release v1.0.0 (no independent external human peer review of the mathematics was
+    Release v1.0.1 (no independent external human peer review of the mathematics was
     completed prior to submission). Anders Houlberg directed and supervised the project as author/maintainer (not
     counted as an independent peer reviewer). Note that claude-opus-5-6 was consulted in
     Phase 1 on Challenge.lean design before conducting fresh-session zero-prior-context
@@ -177,8 +181,11 @@ review:
     comparator.json keeps enable_nanoda: true), external Fidelity.lean equivalence and
     non-vacuity check, and 6 adversarial negative controls. Round 2 hostile referee audit
     by claude-opus-5-6 on the frozen RC1 commit returned 0 BLOCKER, 0 MAJOR; non-Lean
-    documentation and metadata polishes were applied in v1.0.0 with all 120 Lean files
-    kept 100% byte-identical to audited RC1. Palomar's own
+    documentation and metadata polishes were applied in v1.0.0; v1.0.1 adds
+    comment-only MIT/CC-BY-4.0 license header clarifications on adapted basis and
+    certificate files (zero Lean code/proof changes after the module header),
+    updates the CSS2008 source relationship to formalizes, and documents the
+    extremal internal-out-degree link in the proof overview. Palomar's own
     Linux x86_64 bwrap mechanical verification and editorial review are separate from
     pre-submission review.
 
